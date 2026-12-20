@@ -231,7 +231,7 @@ export const projects = [
     name: 'Melodizh',
     tag: { id: 'Belajar lewat lagu', en: 'Learning through songs' },
     date: { id: 'Okt 2026', en: 'Oct 2026' },
-    stack: 'ASP.NET Core, EF Core, SQLite, React',
+    stack: 'ASP.NET Core, EF Core, PostgreSQL, React',
     links: [
       { href: 'https://melodizh.utpas.id', kind: 'site' },
       { href: 'https://youtu.be/R0xOly0whMg', kind: 'video' },
