@@ -43,7 +43,7 @@ function build(lang) {
   const name = p.name.join(' ')
   const contacts = [
     `<a href="mailto:${p.email}">${p.email}</a>`,
-    `${p.location}, ${p.country}`,
+    `${t(p.location)}, ${p.country}`,
     `<a href="https://${GITHUB}">${GITHUB}</a>`,
     `<a href="${SITE}">${bare(SITE)}</a>`,
   ].join(' · ')

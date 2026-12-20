@@ -19,7 +19,7 @@ export default function Hero({ t }) {
         </h1>
         <div className="hero__meta">
           <p className="hero__role"><span className="mark is-in">{profile.role}</span></p>
-          <p>{profile.location}</p>
+          <p>{t(profile.location)}</p>
           <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
         </div>
         <p className="hero__hint" aria-hidden="true">{t(ui.hint)}</p>

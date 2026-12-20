@@ -53,7 +53,7 @@ export const profile = {
   name: ['Adam Wahyu', 'Hariyadi'],
   role: 'Full-Stack Developer',
   email: 'adamdesign19@gmail.com',
-  location: 'Kota Tangerang, Banten',
+  location: { id: 'Kota Tangerang, Banten', en: 'Tangerang City, Banten' },
   country: 'Indonesia',
   summary: {
     id: 'Mahasiswa semester 7 S1 Teknologi Informasi di Universitas Utpadaka Swastika. Saya membangun aplikasi web, desktop, dan REST API dengan Laravel, PHP, React.js, Next.js, Golang, dan Docker, dari analisis kebutuhan sampai deployment di server Linux dan pengujian.',
