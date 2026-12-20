@@ -6,8 +6,8 @@ export function useLang() {
     try {
       const saved = localStorage.getItem('lang')
       if (saved === 'id' || saved === 'en') return saved
-    } catch { /* storage diblokir: pakai bahasa browser */ }
-    return navigator.language?.toLowerCase().startsWith('id') ? 'id' : 'en'
+    } catch { /* storage diblokir: pakai default */ }
+    return 'en'
   })
   useEffect(() => {
     document.documentElement.lang = lang
