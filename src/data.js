@@ -33,6 +33,11 @@ export const ui = {
   toLight: { id: 'Ganti ke tema terang', en: 'Switch to light theme' },
   toDark: { id: 'Ganti ke tema gelap', en: 'Switch to dark theme' },
   viewCert: { id: 'Lihat sertifikat', en: 'View certificate' },
+  pinned: { id: 'Disematkan', en: 'Pinned' },
+  downloadPortfolio: { id: 'Unduh portofolio (PDF)', en: 'Download portfolio (PDF)' },
+  downloading: { id: 'Menyiapkan PDF…', en: 'Preparing PDF…' },
+  langId: { id: 'Bahasa Indonesia', en: 'Indonesian' },
+  langEn: { id: 'Bahasa Inggris', en: 'English' },
   linkLabel: {
     repo: { id: 'Repo GitHub', en: 'GitHub repo' },
     site: { id: 'Buka situs', en: 'Open site' },
@@ -59,12 +64,35 @@ export const profile = {
     en: 'Before writing code, I learned graphic and motion design in Photoshop, Illustrator, and After Effects. Both backgrounds meet in my work now: I care about a clean system behind the scenes and an interface that feels good to use.',
   },
   summary3: {
-    id: 'Sehari-hari saya bekerja bersama AI agent seperti Claude Code. Saya yang memegang kemudi: menentukan arah, memecah masalah jadi tugas yang jelas, dan meninjau setiap perubahan sebelum masuk. Agent mempercepat eksekusi, saya menjaga kualitas dan keputusan teknisnya.',
-    en: 'Day to day, I work with AI agents like Claude Code. I stay at the wheel: I set the direction, break problems into clear tasks, and review every change before it lands. The agent speeds up execution; I own the quality and the technical decisions.',
+    id: 'Saya memulai setiap pekerjaan dari pemahaman masalah: merancang struktur data, alur sistem, dan batasannya sebelum menulis kode. Tools seperti Claude Code saya pakai untuk mempercepat pekerjaan yang berulang, tetapi arsitektur, review kode, dan pengujian tetap saya pegang sendiri, karena saya harus bisa menjelaskan dan bertanggung jawab atas setiap baris yang saya kirim.',
+    en: 'I start every piece of work by understanding the problem: designing the data structures, system flow, and constraints before writing code. I use tools like Claude Code to speed up repetitive work, but architecture, code review, and testing stay with me, because I need to be able to explain and answer for every line I ship.',
   },
 }
 
 export const jobs = [
+  {
+    role: 'Junior Developer',
+    company: 'Yayasan Widya Anindya',
+    type: { id: 'Paruh waktu, Remote', en: 'Part time, Remote' },
+    period: { id: 'Des 2026 – sekarang', en: 'Dec 2026 – present' },
+    year: '2026',
+    points: {
+      id: [
+        'Mengelola dan memelihara aplikasi internal yayasan yang dibangun dengan Laravel, Node.js, Express, React, Tailwind CSS, dan MariaDB.',
+        'Mengembangkan aplikasi internal baru sesuai kebutuhan unit kerja, dari analisis kebutuhan hingga deployment dengan Docker.',
+        'Mengintegrasikan autentikasi LDAP agar pengguna bisa masuk ke aplikasi internal dengan akun yang sama.',
+        'Membantu Departemen IT menangani kendala aplikasi dan kebutuhan teknis sehari-hari.',
+        'Membimbing dan memantau anggota tim dalam belajar mengembangkan aplikasi, termasuk meninjau kode dan memberi arahan teknis.',
+      ],
+      en: [
+        "Manage and maintain the foundation's internal applications built with Laravel, Node.js, Express, React, Tailwind CSS, and MariaDB.",
+        'Build new internal applications as departments need them, from requirements analysis through Docker deployment.',
+        'Integrate LDAP authentication so users sign in to internal apps with one shared account.',
+        'Support the IT Department with application issues and day-to-day technical needs.',
+        'Mentor and monitor team members learning to build applications, including code reviews and technical guidance.',
+      ],
+    },
+  },
   {
     role: 'Full-Stack Developer',
     company: 'PT Intitek Presisi Integrasi',
@@ -74,7 +102,7 @@ export const jobs = [
     points: {
       id: [
         'Mengembangkan dan memelihara aplikasi web, desktop, dan mobile untuk sistem penimbangan dengan Golang, JavaScript, PHP, Tauri, dan Electron.',
-        'Melakukan deployment dan konfigurasi aplikasi di server Ubuntu Linux.',
+        'Melakukan deployment dan konfigurasi aplikasi di server Ubuntu Linux dan Windows Server.',
         'Menyusun dokumentasi teknis dan panduan pengguna aplikasi.',
         'Menguji aplikasi untuk memastikan fungsionalitas dan stabilitas.',
       ],
@@ -135,11 +163,27 @@ export const jobs = [
 // big: proyek dengan cakupan paling luas, tampil lebih lebar di track horizontal
 export const projects = [
   {
+    pinned : true,
+    name: 'Clumyap AI',
+    tag: { id: 'TTS & kloning suara lokal', en: 'Local TTS & voice cloning' },
+    date: { id: 'Des 2026', en: 'Dec 2026' },
+    stack: 'Python, PyTorch, Chatterbox, React, Tailwind CSS, SQLite',
+    links: [{ href: 'https://youtu.be/na4wlFG_1r4', kind: 'video' }],
+    big: true,
+    text: {
+      id: 'Aplikasi text-to-speech berbasis model AI Chatterbox yang berjalan lokal hanya dengan CPU, tanpa GPU dan tanpa internet setelah model diunduh. Kloning suara zero-shot dari rekaman 3–30 detik, normalisasi teks (mata uang, tahun, akronim, heteronim), kamus pengucapan yang bisa diedit dari web, kontrol ekspresi, serta teks panjang yang dipecah per kalimat lalu di-mastering. Riwayat hasil disimpan di SQLite, dengan REST API Python dan antarmuka React.',
+      en: 'A text-to-speech app built on the Chatterbox AI model that runs locally on CPU only: no GPU, and no internet once the model is downloaded. Zero-shot voice cloning from a 3–30 second recording, text normalization (currency, years, acronyms, heteronyms), a pronunciation lexicon editable from the web UI, expression controls, and long text split into sentences then mastered. Output history is stored in SQLite, served by a Python REST API with a React interface.',
+    },
+  },
+  {
     name: 'Clumyoup',
     tag: { id: 'Upload YouTube massal', en: 'Bulk YouTube uploader' },
     date: { id: 'Nov 2026', en: 'Nov 2026' },
     stack: 'Tauri, Rust, React, TypeScript, YouTube Data API',
-    link: { href: 'https://github.com/adamwahyuh/clumyoup', kind: 'repo' },
+    links: [
+      { href: 'https://github.com/adamwahyuh/clumyoup', kind: 'repo' },
+      { href: 'https://youtu.be/k6zaHXran2Y', kind: 'video' },
+    ],
     big: true,
     text: {
       id: 'Aplikasi desktop untuk mengunggah dan menjadwalkan video YouTube secara massal dari satu folder. Metadata episode dibaca dari teks, JSON, atau CSV, video diurutkan dengan drag, lalu dijadwalkan beberapa video per hari. Login OAuth lewat browser, upload resumable yang lanjut setelah koneksi putus, penanganan kuota harian, visibilitas dan status made-for-kids per folder, serta peringatan Shorts. Progres disimpan per folder supaya video tidak terunggah dua kali.',
@@ -151,7 +195,7 @@ export const projects = [
     tag: { id: 'Text-to-speech offline', en: 'Offline text-to-speech' },
     date: { id: 'Nov 2026', en: 'Nov 2026' },
     stack: 'Go, sherpa-onnx, Kokoro, Bubble Tea',
-    link: { href: 'https://github.com/adamwahyuh/clumyap', kind: 'repo' },
+    links: [{ href: 'https://github.com/adamwahyuh/clumyap', kind: 'repo' }],
     big: true,
     text: {
       id: 'Aplikasi TTS yang berjalan sepenuhnya di komputer, tanpa akun dan tanpa internet setelah model diunduh sekali. Suara Kokoro lewat sherpa-onnx, keluaran MP3/WAV, tag mood dan jeda, kamus pengucapan, serta CLI dan terminal UI interaktif. Installer sekali perintah untuk macOS, Linux, dan Windows, dengan auto-update lewat GitHub Actions.',
@@ -163,7 +207,7 @@ export const projects = [
     tag: 'AI Screen Assistant',
     date: { id: 'Okt 2026', en: 'Oct 2026' },
     stack: 'Electron, React, TypeScript, Tailwind CSS',
-    link: { href: 'https://github.com/adamwahyuh/clumsee', kind: 'repo' },
+    links: [{ href: 'https://github.com/adamwahyuh/clumsee', kind: 'repo' }],
     big: true,
     text: {
       id: 'Aplikasi desktop lintas platform: pilih area layar, dapat jawaban AI di panel samping. Terhubung ke API Claude, OpenAI, dan Gemini, dengan OCR Tesseract.js, pemindai QR, render Markdown dan LaTeX, multibahasa, serta auto-update lewat GitHub Actions.',
@@ -175,7 +219,7 @@ export const projects = [
     tag: 'PDF Toolkit',
     date: { id: 'Okt 2026', en: 'Oct 2026' },
     stack: 'Tauri, Rust, React, TypeScript',
-    link: { href: 'https://github.com/adamwahyuh/clumdf', kind: 'repo' },
+    links: [{ href: 'https://github.com/adamwahyuh/clumdf', kind: 'repo' }],
     big: true,
     text: {
       id: 'Gabung, pisah, atur halaman, kompres, konversi gambar dan Markdown ke PDF, OCR, password, tanda tangan, dan watermark. Core engine PDF ditulis di Rust lengkap dengan unit test; antarmuka React, shadcn/ui, Zustand, dan pdf.js.',
@@ -183,11 +227,15 @@ export const projects = [
     },
   },
   {
+    pinned: true,
     name: 'Melodizh',
     tag: { id: 'Belajar lewat lagu', en: 'Learning through songs' },
     date: { id: 'Okt 2026', en: 'Oct 2026' },
     stack: 'ASP.NET Core, EF Core, SQLite, React',
-    link: { href: 'https://melodizh.utpas.id', kind: 'site' },
+    links: [
+      { href: 'https://melodizh.utpas.id', kind: 'site' },
+      { href: 'https://youtu.be/R0xOly0whMg', kind: 'video' },
+    ],
     big: true,
     text: {
       id: 'Platform belajar dengan pemutar YouTube, lirik tersinkron, latihan melengkapi lirik, level, dan pencapaian. REST API untuk autentikasi, kelas dan siswa, peringkat, pertemanan, dan pengumuman.',
@@ -199,7 +247,7 @@ export const projects = [
     tag: { id: 'Website ucapan interaktif', en: 'Interactive greeting site' },
     date: 'Sep 2026',
     stack: 'React, TypeScript, Tailwind CSS, Framer Motion',
-    link: { href: 'https://adamwahyuh.github.io/ours/', kind: 'site' },
+    links: [{ href: 'https://adamwahyuh.github.io/ours/', kind: 'site' }],
     text: {
       id: 'Animasi amplop, galeri foto, pemutar musik, dan video. Di-deploy ke GitHub Pages.',
       en: 'Envelope animation, photo gallery, music player, and video. Deployed to GitHub Pages.',
@@ -220,7 +268,7 @@ export const projects = [
     tag: { id: 'Workshop Web Design, front-end developer', en: 'Web Design Workshop, front-end developer' },
     date: 'Sep 2025',
     stack: 'Next.js, Tailwind CSS, Vercel',
-    link: { href: 'https://terralytics.utpas.id', kind: 'site' },
+    links: [{ href: 'https://terralytics.utpas.id', kind: 'site' }],
     text: {
       id: 'Static website hasil kerja tim: menerjemahkan desain UI/UX menjadi halaman, lalu deploy di Vercel.',
       en: 'Static website built as a team: turned UI/UX designs into pages, then deployed on Vercel.',
@@ -231,7 +279,7 @@ export const projects = [
     tag: { id: 'Unduh audio/video YouTube', en: 'YouTube audio/video downloader' },
     date: '2025',
     stack: 'C++, yt-dlp',
-    link: { href: 'https://github.com/adamwahyuh/mucydr', kind: 'repo' },
+    links: [{ href: 'https://github.com/adamwahyuh/mucydr', kind: 'repo' }],
     text: {
       id: 'CLI tool modular dengan pemrosesan argumen dan opsi penyimpanan khusus.',
       en: 'Modular CLI tool with argument parsing and custom save options.',
@@ -242,7 +290,7 @@ export const projects = [
     tag: 'Animator, Nawasena',
     date: '2023',
     stack: 'Adobe After Effects',
-    link: { href: 'https://www.youtube.com/watch?v=R3sLYJo4jSI', kind: 'video' },
+    links: [{ href: 'https://www.youtube.com/watch?v=R3sLYJo4jSI', kind: 'video' }],
     text: {
       id: 'Intro dan bumper video acara kelulusan, dengan transisi dan efek visual antar scene, bersama tim produksi.',
       en: 'Intro and bumper videos for a graduation event, with transitions and visual effects between scenes, made with the production team.',

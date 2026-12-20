@@ -32,12 +32,17 @@
 .project:hover, .project:focus-within { border-left-color: var(--ink); }
 .project:hover h3, .project:focus-within h3 { font-variation-settings: 'wdth' 88; }
 .project:hover .project__date::before, .project:focus-within .project__date::before { transform: rotate(225deg); }
+.project__pin {
+  margin-left: auto; padding: 0.1rem 0.5rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  background: var(--key); color: var(--ink); border: 2px solid var(--ink);
+}
 .project__tag { font-weight: 600; }
 .project__text { color: var(--muted); }
 .project__stack {
   margin-top: auto; padding-top: 0.75rem; font-size: 0.9rem; font-weight: 600; border-top: 1px solid var(--line);
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem;
 }
+.project__links { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 .project__link { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; }
 
 /* Tablet & ponsel: daftar vertikal biasa */
