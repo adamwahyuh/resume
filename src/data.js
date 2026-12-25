@@ -164,6 +164,19 @@ export const jobs = [
 export const projects = [
   {
     pinned : true,
+    name: 'Clumspace',
+    tag: { id: 'Tim AI agent di desktop', en: 'AI agent teams on the desktop' },
+    date: { id: 'Des 2026', en: 'Dec 2026' },
+    stack: 'Python, PySide6, Claude Agent SDK, Ollama, SQLite',
+    links: [{ href: 'https://youtu.be/EVwkpMj4ypU', kind: 'video' }],
+    big: true,
+    text: {
+      id: 'Aplikasi desktop yang menjalankan beberapa AI agent secara berurutan, misalnya PM, Developer, lalu QA, dengan putaran revisi opsional. Peran, model (Claude atau model lokal lewat Ollama), dan hak akses tiap agent bisa diatur. Kerja agent terlihat langsung, pesan bisa dikirim di tengah proses, dan perubahan file bisa ditinjau atau dibatalkan. Dilengkapi panel Git, terminal, code editor, serta mode eksperimen untuk membandingkan susunan tim beserta token dan waktunya.',
+      en: 'A desktop app that runs several AI agents in sequence, such as PM, Developer, then QA, with optional revision rounds. Each agent has its own role, model (Claude, or a local one through Ollama), and access level. You can watch agents work live, message them mid-run, and review or undo their file changes. Includes a Git panel, terminal, code editor, and an experiment mode that compares team setups along with their token usage and run time.',
+    },
+  },
+  {
+    pinned : true,
     name: 'Clumyap AI',
     tag: { id: 'TTS & kloning suara lokal', en: 'Local TTS & voice cloning' },
     date: { id: 'Des 2026', en: 'Dec 2026' },
