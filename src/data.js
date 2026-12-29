@@ -80,6 +80,7 @@ export const jobs = [
       id: [
         'Mengelola dan memelihara aplikasi internal yayasan yang dibangun dengan Laravel, Node.js, Express, React, Tailwind CSS, dan MariaDB.',
         'Mengembangkan aplikasi internal baru sesuai kebutuhan unit kerja, dari analisis kebutuhan hingga deployment dengan Docker.',
+        'Menjalankan CI yang mem-build aplikasi menjadi Docker image, sehingga bisa langsung di-pull dari server Git kantor.',
         'Mengintegrasikan autentikasi LDAP agar pengguna bisa masuk ke aplikasi internal dengan akun yang sama.',
         'Membantu Departemen IT menangani kendala aplikasi dan kebutuhan teknis sehari-hari.',
         'Membimbing dan memantau anggota tim dalam belajar mengembangkan aplikasi, termasuk meninjau kode dan memberi arahan teknis.',
@@ -87,6 +88,7 @@ export const jobs = [
       en: [
         "Manage and maintain the foundation's internal applications built with Laravel, Node.js, Express, React, Tailwind CSS, and MariaDB.",
         'Build new internal applications as departments need them, from requirements analysis through Docker deployment.',
+        'Run CI pipelines that build applications into Docker images, ready to pull from the office Git server.',
         'Integrate LDAP authentication so users sign in to internal apps with one shared account.',
         'Support the IT Department with application issues and day-to-day technical needs.',
         'Mentor and monitor team members learning to build applications, including code reviews and technical guidance.',
@@ -102,20 +104,26 @@ export const jobs = [
     points: {
       id: [
         'Mengembangkan dan memelihara aplikasi web, desktop, dan mobile untuk sistem penimbangan dengan Golang, JavaScript, PHP, Tauri, dan Electron.',
+        'Mengintegrasikan aplikasi dengan perangkat di lapangan, seperti timbangan, pembaca RFID, dan perangkat Modbus.',
+        'Membuat service khusus sesuai kebutuhan sistem, misalnya untuk menghubungkan perangkat dengan aplikasi.',
+
         'Melakukan deployment dan konfigurasi aplikasi di server Ubuntu Linux dan Windows Server.',
         'Menyusun dokumentasi teknis dan panduan pengguna aplikasi.',
         'Menguji aplikasi untuk memastikan fungsionalitas dan stabilitas.',
       ],
       en: [
         'Develop and maintain web, desktop, and mobile apps for weighing systems using Golang, JavaScript, PHP, Tauri, and Electron.',
-        'Deploy and configure applications on Ubuntu Linux servers.',
+        'Integrate applications with field hardware such as weighing scales, RFID readers, and Modbus devices.',
+        'Build custom services as systems need them, such as connecting devices to applications.',
+
+        'Deploy and configure applications on Ubuntu Linux and Windows Server.',
         'Write technical documentation and user guides.',
         'Test applications to make sure they work correctly and stay stable.',
       ],
     },
   },
   {
-    role: 'Full-Stack Software Developer',
+    role: 'Junior Developer',
     company: 'Yayasan Widya Anindya',
     type: { id: 'Magang, onsite', en: 'Internship, onsite' },
     period: { id: 'Jul 2025 – Jul 2026', en: 'Jul 2025 – Jul 2026' },
@@ -127,6 +135,7 @@ export const jobs = [
         'Membangun dan mengelola REST API beserta autentikasinya untuk komunikasi antar layanan dan integrasi pihak ketiga.',
         'Memakai Laravel sebagai framework backend utama: modul, manajemen database, validasi data, dan middleware.',
         'Menyiapkan Docker untuk lingkungan development dan production yang konsisten.',
+        'Menjalankan CI yang mem-build aplikasi menjadi Docker image, sehingga bisa langsung di-pull dari server Git kantor.',
         'Membangun frontend responsif dengan React.js untuk desktop, tablet, dan ponsel.',
       ],
       en: [
@@ -135,6 +144,7 @@ export const jobs = [
         'Built and maintained authenticated REST APIs for service-to-service communication and third-party integrations.',
         'Used Laravel as the main backend framework: modules, database management, data validation, and middleware.',
         'Set up Docker for consistent development and production environments.',
+        'Ran CI pipelines that build applications into Docker images, ready to pull from the office Git server.',
         'Built responsive React.js frontends for desktop, tablet, and phone.',
       ],
     },
@@ -313,7 +323,8 @@ export const projects = [
 
 export const skills = [
   [{ id: 'Bahasa', en: 'Languages' }, ['PHP', 'JavaScript/TypeScript', 'Golang', 'Rust', 'C++', 'C#', 'Python']],
-  ['Framework', ['Laravel', 'React.js', 'Next.js', 'Alpine.js', 'Tailwind CSS', 'Tauri', 'Electron', 'Flutter', '.NET']],
+  ['Framework', ['Laravel', 'Gin', 'React.js', 'Next.js', 'Alpine.js', 'Tailwind CSS', 'Tauri', 'Electron', 'Flutter', '.NET']],
+  ['Database', ['SQL Server', 'MariaDB', 'MySQL', 'PostgreSQL', 'MongoDB']],
   ['Backend & DevOps', ['REST API', 'SSO', 'Docker', 'Ubuntu Server', 'Vercel']],
   [{ id: 'AI agent', en: 'AI agents' }, ['Claude Code',]],
   [{ id: 'Sistem operasi', en: 'Operating systems' }, ['Linux', 'macOS', 'Windows']],
