@@ -17,7 +17,8 @@ export function useScrollScenes(trackRef, lang) {
     const v = (el, prop) => ({ el, prop, cur: 0, target: 0, written: null })
     const scenes = [...document.querySelectorAll('[data-scene]')].map((el) => v(el, '--p'))
     const views = [...document.querySelectorAll('[data-view]')].map((el) => v(el, '--v'))
-    const page = v(root, '--page')
+    // ditulis di playhead, bukan <html>: variabel di <html> memaksa hitung ulang style semua elemen tiap frame
+    const page = v(document.querySelector('.timeline__playhead'), '--page')
     const mx = v(hero, '--mx')
     const my = v(hero, '--my')
     const all = [...scenes, ...views, page, mx, my]
@@ -52,7 +53,7 @@ export function useScrollScenes(trackRef, lang) {
     const tick = (now) => {
       const dt = last ? Math.min(64, now - last) : 16
       last = now
-      const k = calm.matches ? 1 : 1 - Math.exp(-dt / 85) // konstanta waktu ~85ms, sama di 60Hz dan 120Hz
+      const k = calm.matches ? 1 : 1 - Math.exp(-dt / 45) // konstanta waktu ~45ms, sama di 60Hz dan 120Hz
       let moving = false
       for (const s of all) {
         const d = s.target - s.cur

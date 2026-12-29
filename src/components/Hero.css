@@ -13,18 +13,19 @@
 .hero__line {
   position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap;
   font-size: clamp(3.4rem, 12.5vw, 14rem);
-  font-variation-settings: 'wdth' calc(100 - var(--p, 0) * 38);
+  /* menyempit saat scroll lewat scaleX, bukan 'wdth': huruf tidak perlu digambar ulang tiap frame */
+  --squeeze: scaleX(calc(1 - var(--p, 0) * 0.3));
   will-change: transform;
 }
 /* tiap layer bergeser beda jarak terhadap mouse = kedalaman */
 .hero__line--back {
   top: 22%; z-index: 0;
-  transform: translate(calc(var(--p, 0) * -14vw + var(--mx, 0) * 18px), calc(var(--my, 0) * 10px));
+  transform: translate(calc(var(--p, 0) * -14vw + var(--mx, 0) * 18px), calc(var(--my, 0) * 10px)) var(--squeeze);
 }
 /* blend difference: terbaca di atas kertas maupun kemeja hitam */
 .hero__line--front {
   top: 50%; z-index: 2; color: #fff; mix-blend-mode: difference;
-  transform: translate(calc(var(--p, 0) * 14vw + var(--mx, 0) * -28px), calc(var(--my, 0) * -14px));
+  transform: translate(calc(var(--p, 0) * 14vw + var(--mx, 0) * -28px), calc(var(--my, 0) * -14px)) var(--squeeze);
 }
 .hero__photo {
   position: absolute; bottom: 0; left: 50%; z-index: 1;
